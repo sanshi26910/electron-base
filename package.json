@@ -1,0 +1,25 @@
+{
+  "name": "create-electron-base",
+  "version": "0.1.0",
+  "description": "生成 Electron 桌面项目",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanshi26910/electron-base.git"
+  },
+  "type": "module",
+  "bin": {
+    "create-electron-base": "bin/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "prompts": "^2.4.2"
+  }
+}
