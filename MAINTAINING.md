@@ -12,6 +12,8 @@ create-electron-base/
 │  ├─ generate.mjs        读模板、替换、写盘
 │  └─ features.mjs        能力开关和文件的对应关系
 ├─ templates/app/         项目模板，一份能直接跑的项目
+├─ scripts/release.mjs    本地发版脚本
+├─ .github/workflows/     CI，推 tag 后自动发布
 ├─ README.md
 └─ MAINTAINING.md
 ```
@@ -56,14 +58,12 @@ create-electron-base/
 ## 发布
 
 ```bash
-npm version patch
-npm publish
-git push --follow-tags
+pnpm release patch   # 或 minor / major
 ```
 
-脚手架无 scope，不需要 `--access public`，也没有 build 步骤。
+脚本先打印包名、本地版本、npm 上的版本、下一版本，然后依次做：检查工作区干净 → 校验模板文件 → 改版本号 → 推送 tag。
 
-版本号和 kit 互相独立。发布后补一条 CHANGELOG。
+发布由 GitHub Actions 完成，不需要 token。版本号和 kit 互相独立。
 
 ## 一个坑
 
