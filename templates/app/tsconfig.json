@@ -11,10 +11,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["renderer/*"],
-      "@shared/*": ["shared/*"]
+      "@/*": ["./renderer/*"],
+      "@shared/*": ["./shared/*"]
     },
     "types": ["node"]
   },
