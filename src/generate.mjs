@@ -111,4 +111,22 @@ export async function generate({ target, answers }) {
   }
 
   await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
+
+  // .template.json：记录生成来源，以后和模板比对时用
+  const selfPkg = JSON.parse(
+    await readFile(join(here, '..', 'package.json'), 'utf8'),
+  )
+
+  const meta = {
+    template: selfPkg.name,
+    version: selfPkg.version,
+    generatedAt: new Date().toISOString().slice(0, 10),
+    capabilities: answers.capabilities,
+    frontend: answers.frontend,
+  }
+
+  await writeFile(
+    join(target, '.template.json'),
+    JSON.stringify(meta, null, 2) + '\n',
+  )
 }

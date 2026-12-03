@@ -65,6 +65,22 @@ pnpm release patch   # 或 minor / major
 
 发布由 GitHub Actions 完成，不需要 token。版本号和 kit 互相独立。
 
+## 模板改了，老项目怎么跟
+
+脚手架生成的是文件副本，没有升级通道。模板的修复只影响新生成的项目。
+
+老项目要跟进，用记录里的选项重新生成一份比对：
+
+```bash
+cd /tmp
+npx create-electron-base@latest ref-app
+diff -r /tmp/ref-app ~/你的项目 --exclude=node_modules --exclude=out --exclude=.git
+```
+
+`.template.json` 里记着生成时的版本和选项，照着它回答，diff 出来的才是真差异。
+
+模板改动频率应该很低。如果发现自己反复改模板，说明那部分该进 kit。
+
 ## 一个坑
 
 npm 打包会忽略或改名以点开头的文件，`templates/` 里的 `.gitignore` 会变成 `.npmignore`。

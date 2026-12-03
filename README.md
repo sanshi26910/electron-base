@@ -36,13 +36,14 @@ my-app/
 │  ├─ bridge/              封装 window.api
 │  ├─ views/
 │  ├─ components/
-│  ├─ assets/
 │  └─ styles/
 ├─ shared/                 两侧共享的类型
 ├─ scripts/                打包加固
 ├─ app.config.json         项目配置
+├─ electron.vite.config.ts 构建配置
 ├─ electron-builder.yml    打包配置
-├─ vite.config.ts
+├─ tsconfig.json
+├─ .template.json          生成记录：模板版本和选项
 └─ package.json
 ```
 
