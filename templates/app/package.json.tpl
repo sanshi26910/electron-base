@@ -9,7 +9,8 @@
     "build": "npm run typecheck && electron-vite build",
     "build:win": "npm run build && electron-builder --win",
     "build:mac": "npm run build && electron-builder --mac",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "postinstall": "node node_modules/electron/install.js"
   },
   "dependencies": {
     "@thirty-coder/electron-base-kit": "{{kitVersion}}",
