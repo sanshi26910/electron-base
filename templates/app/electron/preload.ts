@@ -5,6 +5,9 @@ const api: WindowApi = {
   app: {
     getVersion: () => ipcRenderer.invoke('app:version'),
   },
+  log: {
+    dir: () => ipcRenderer.invoke('log:dir'),
+  },
 }
 
 contextBridge.exposeInMainWorld('api', api)

@@ -21,11 +21,13 @@ app.whenReady().then(() => {
 
   // 日志写到 <userData>/logs/<日期>.log，按模块分来源用 logger.child('window')
   logger.info('应用启动', { version: app.getVersion() })
+  console.log(`[log] 日志目录：${logger.dir}`)
 
   // 用 settings 存偏好，字段定义在 modules/preferences.ts
   prefs.launchCount += 1
 
   ipcMain.handle('app:version', () => app.getVersion())
+  ipcMain.handle('log:dir', () => logger.dir)
 
   openMainWindow()
 
