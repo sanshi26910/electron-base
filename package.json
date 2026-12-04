@@ -20,6 +20,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "demo": "node scripts/demo.mjs",
     "release": "node scripts/release.mjs"
   },
   "dependencies": {

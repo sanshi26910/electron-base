@@ -30,6 +30,18 @@ create-electron-base/
 
 直接改 `templates/app/`，发 patch。模板改动不影响已生成的项目。
 
+## 本地看效果
+
+```bash
+pnpm demo                          # 用当前模板生成 .demo
+pnpm demo --features tray,notify   # 指定能力
+pnpm demo --frontend router,pinia  # 指定前端配套
+```
+
+`.demo/` 每次生成前整个删掉重建，已 gitignore。生成完 `cd .demo && pnpm i && pnpm dev` 就能看。
+
+它装的是 npm 上的 kit，不是本地源码。改 kit 的代码要先用 kit 仓库的 playground 验证，或者等 kit 发版后再 `pnpm demo`。
+
 ## kit 加了新能力，模板要跟着改
 
 kit 每加一项能力，模板必须同步三处，否则新项目开箱就是半残：

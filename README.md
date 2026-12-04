@@ -22,6 +22,35 @@ pnpm i
 pnpm dev
 ```
 
+## 非交互生成
+
+```bash
+npx create-electron-base my-app --yes
+```
+
+全部用默认值，不提问：项目名取目录名，应用 ID 是 `com.example.<项目名>`，能力用默认组合，前端配套不装。
+
+需要指定时加参数：
+
+```bash
+npx create-electron-base my-app --yes \
+  --app-id com.foo.bar \
+  --product-name "我的应用" \
+  --features tray,notify \
+  --frontend router,pinia
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `--yes` | 不提问。不加就是交互式 |
+| `--name` | 项目名，默认取目标目录名 |
+| `--app-id` | 应用 ID，默认 `com.example.<项目名>` |
+| `--product-name` | 产品名称，默认同项目名 |
+| `--features` | 能力，逗号分隔。默认 `updater,notify,dialog,clipboard` |
+| `--frontend` | 前端配套，逗号分隔。默认不装 |
+
+项目名只能用小写字母、数字和连字符。
+
 ## 生成后的结构
 
 ```
