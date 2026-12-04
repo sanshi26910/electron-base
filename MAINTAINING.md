@@ -40,7 +40,7 @@ pnpm demo --frontend router,pinia  # 指定前端配套
 
 `.demo/` 每次生成前整个删掉重建，已 gitignore。生成完 `cd .demo && pnpm i && pnpm dev` 就能看。
 
-它装的是 npm 上的 kit，不是本地源码。改 kit 的代码要先用 kit 仓库的 playground 验证，或者等 kit 发版后再 `pnpm demo`。
+它装的是 npm 上的 kit，不是本地源码。改 kit 的代码用 kit 仓库的 `pnpm test` 验证逻辑，真实行为等 kit 发版后再 `pnpm demo`。
 
 ## kit 加了新能力，模板要跟着改
 
