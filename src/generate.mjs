@@ -93,6 +93,7 @@ export async function generate({ target, answers }) {
     features,
     update: { provider: 'generic', url: '' },
     license: { publicKey: '' },
+    log: { level: 'info', maxDays: 7, console: true },
     window: {
       width: 1200,
       height: 800,
