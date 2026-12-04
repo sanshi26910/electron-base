@@ -30,6 +30,18 @@ create-electron-base/
 
 直接改 `templates/app/`，发 patch。模板改动不影响已生成的项目。
 
+## kit 加了新能力，模板要跟着改
+
+kit 每加一项能力，模板必须同步三处，否则新项目开箱就是半残：
+
+1. **默认用法**。配置类写进 `generate.mjs` 生成的 `app.config.json`，代码类放进 `electron/` 或 `renderer/`。目标是业务只改值、不写接入代码
+2. **依赖**。新包写进 `templates/app/package.json.tpl`
+3. **验收**。照 kit 的 `docs/<能力>.md` 跑一遍生成的项目
+
+判断标准：拿脚手架生成一个空项目，`pnpm dev` 能跑起来，且这项能力已经在工作。跑不起来就是没同步完。
+
+**kit 先发，脚手架后发。** 模板 import 的是 npm 上的 kit，kit 没发版就发脚手架，新项目装到的是旧版本，直接编译失败。
+
 ## 加一个可选项
 
 1. 模板里用 `#if` 标记圈出这个选项影响的代码块

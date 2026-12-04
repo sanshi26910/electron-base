@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { bootstrap, createWindow } from '@thirty-coder/electron-base-kit'
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
+import { prefs } from './modules/preferences'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -19,6 +20,9 @@ function openMainWindow() {
 
 app.whenReady().then(() => {
   bootstrap(config as AppConfig)
+
+  // 用 settings 存偏好，字段定义在 modules/preferences.ts
+  prefs.launchCount += 1
 
   ipcMain.handle('app:version', () => app.getVersion())
 
