@@ -93,7 +93,14 @@ export async function generate({ target, answers }) {
     features,
     update: { provider: 'generic', url: '' },
     license: { publicKey: '' },
-    window: { width: 1200, height: 800, minWidth: 900, minHeight: 600 },
+    window: {
+      width: 1200,
+      height: 800,
+      minWidth: 900,
+      minHeight: 600,
+      remember: true,
+      ensureVisible: true,
+    },
   }
 
   await writeFile(
