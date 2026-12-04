@@ -79,6 +79,34 @@ kit 每加一项能力，模板必须同步三处，否则新项目开箱就是�
 
 改完必须真打一次包验证，fuses 和字节码的问题只在打包后暴露。
 
+### fuses 改了二进制，必须重新签名
+
+`electronFuses` 会改写 Electron Framework 的字节，原来 Electron 官方的签名随之失效。arm64 的 macOS 强制校验签名，不重签就是开机即崩：
+
+```
+EXC_BAD_ACCESS (SIGKILL (Code Signature Invalid))
+Termination Reason: Namespace CODESIGNING, Code 2 Invalid Page
+Thread 0 Crashed: electron::fuses::IsRunAsNodeEnabled() + 4
+```
+
+所以 `mac` 段必须指定签名方式，不能留空：
+
+```yaml
+mac:
+  identity: "-"        # 没有开发者证书时用 ad-hoc
+  hardenedRuntime: false
+```
+
+`identity: "-"` 是 electron-builder 支持的 ad-hoc 签名。搭配 `hardenedRuntime: true` 会因为库验证（library validation）起不来，本地测试先关掉；正式分发换成开发者证书时，把 `identity` 改成证书名、`hardenedRuntime` 打开，再走公证。
+
+验证签名是否生效：
+
+```bash
+codesign -dv --verbose=4 /Applications/你的应用.app 2>&1 | grep -E "Identifier|flags"
+```
+
+`Identifier` 应该是你的 `appId`，`flags` 里应该是 `adhoc`。如果看到 `Identifier=Electron` 和 `linker-signed`，说明根本没重签。
+
 ## 发布
 
 ```bash

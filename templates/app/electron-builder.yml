@@ -19,3 +19,7 @@ nsis:
 mac:
   target: dmg
   category: public.app-category.productivity
+  # electronFuses 改了 Framework 二进制，签名必须重做，否则 arm64 上开机会被系统 kill。
+  # "-" 是 ad-hoc 签名，本地测试够用；正式分发换成开发者证书并把 hardenedRuntime 打开。
+  identity: "-"
+  hardenedRuntime: false
