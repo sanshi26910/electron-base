@@ -1,9 +1,12 @@
 import { app, ipcMain } from 'electron'
 import { join } from 'node:path'
-import { bootstrap, createWindow, getWindow, logger } from '@thirty-coder/electron-base-kit'
+import { bootstrap, createWindow, deepLink, getWindow, logger } from '@thirty-coder/electron-base-kit'
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
 import { prefs } from './modules/preferences'
+
+// macOS 冷启动的 open-url 在 ready 之前触发，必须提前注册
+deepLink.init(config.protocol)
 
 function openMainWindow() {
   createWindow({
@@ -25,6 +28,11 @@ app.whenReady().then(() => {
   ipcMain.handle('app:version', () => app.getVersion())
 
   openMainWindow()
+
+  deepLink.onUrl((url) => {
+    // 按 URL 路由，比如 getWindow('main')?.webContents.send('navigate', url)
+    logger.info('收到 deep link', { url })
+  })
 
   app.on('activate', () => {
     if (!getWindow('main')) openMainWindow()

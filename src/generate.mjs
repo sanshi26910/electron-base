@@ -47,6 +47,7 @@ function stripBlocks(content, enabled) {
 export async function generate({ target, answers }) {
   const kitVersion = await getKitVersion()
   const enabled = [...answers.capabilities, ...answers.frontend]
+  const protocol = answers.name.replace(/-/g, '')
 
   await cp(templatesDir, target, { recursive: true })
 
@@ -62,6 +63,7 @@ export async function generate({ target, answers }) {
       .replaceAll('{{projectName}}', answers.name)
       .replaceAll('{{appId}}', answers.appId)
       .replaceAll('{{productName}}', answers.productName)
+      .replaceAll('{{protocol}}', protocol)
       .replaceAll('{{kitVersion}}', kitVersion)
 
     let outPath = file
@@ -89,7 +91,7 @@ export async function generate({ target, answers }) {
   const config = {
     appId: answers.appId,
     productName: answers.productName,
-    protocol: answers.name.replace(/-/g, ''),
+    protocol,
     features,
     update: { provider: 'generic', url: '' },
     license: { publicKey: '' },
