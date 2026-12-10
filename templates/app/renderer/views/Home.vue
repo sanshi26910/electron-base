@@ -1,7 +1,7 @@
 <template>
   <section class="home">
     <h1>{{productName}}</h1>
-    <p class="version">electron-base-kit {{ version }}</p>
+    <p class="version">v{{ version }}</p>
   </section>
 </template>
 
