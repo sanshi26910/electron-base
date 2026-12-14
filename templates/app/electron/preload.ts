@@ -1,12 +1,35 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import type { IpcResult } from '@thirty-coder/electron-base-kit'
+import { CH } from '../shared/ipc'
+import type { IpcMap } from '../shared/ipc'
 import type { WindowApi } from '../shared/types'
 
+/**
+ * 解信封。主进程把 handler 的异常包成 { ok: false }，
+ * 这里还原成 reject，渲染进程用普通的 try/catch 就行。
+ *
+ * 通道名和返回类型都从 IpcMap 推导，写错通道编译不过。
+ */
+async function invoke<K extends keyof IpcMap>(
+  channel: K,
+  payload?: IpcMap[K]['req'],
+): Promise<IpcMap[K]['res']> {
+  const result = (await ipcRenderer.invoke(channel, payload)) as IpcResult<IpcMap[K]['res']>
+
+  if (!result.ok) {
+    throw new Error(result.error?.message ?? `IPC 调用失败：${channel}`)
+  }
+
+  return result.data as IpcMap[K]['res']
+}
+
+/** 一个通道一个方法，不要暴露通用的 invoke(channel, payload) */
 const api: WindowApi = {
   app: {
-    getVersion: () => ipcRenderer.invoke('app:version'),
+    getVersion: () => invoke(CH.appVersion),
   },
   log: {
-    dir: () => ipcRenderer.invoke('log:dir'),
+    dir: () => invoke(CH.logDir),
   },
 }
 

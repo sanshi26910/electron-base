@@ -1,8 +1,9 @@
-import { app, ipcMain } from 'electron'
+import { app } from 'electron'
 import { join } from 'node:path'
-import { bootstrap, createWindow, deepLink, getWindow, logger } from '@thirty-coder/electron-base-kit'
+import { bootstrap, createWindow, deepLink, getWindow, ipc, logger } from '@thirty-coder/electron-base-kit'
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
+import { CH } from '../shared/ipc'
 import { prefs } from './modules/preferences'
 
 // macOS 冷启动的 open-url 在 ready 之前触发，必须提前注册
@@ -26,8 +27,9 @@ app.whenReady().then(() => {
   // 用 settings 存偏好，字段定义在 modules/preferences.ts
   prefs.launchCount += 1
 
-  ipcMain.handle('app:version', () => app.getVersion())
-  ipcMain.handle('log:dir', () => logger.dir)
+  // 通道名和类型在 shared/ipc.ts 里定义，preload 用同一份
+  ipc.handle(CH.appVersion, () => app.getVersion())
+  ipc.handle(CH.logDir, () => logger.dir)
 
   openMainWindow()
 
