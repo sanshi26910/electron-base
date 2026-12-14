@@ -95,7 +95,7 @@ export async function generate({ target, answers }) {
     features,
     update: { provider: 'generic', url: '' },
     license: { publicKey: '' },
-    log: { level: 'info', maxDays: 7, console: true },
+    log: { maxDays: 7 },
     security: { permissions: [] },
     window: {
       width: 1200,
