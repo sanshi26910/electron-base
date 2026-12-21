@@ -7,6 +7,9 @@ import { updater } from '@thirty-coder/electron-base-kit'
 // #if license
 import { license } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if tray
+import { setupTray } from './modules/tray'
+// #endif
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
 import { CH } from '../shared/ipc'
@@ -55,6 +58,10 @@ app.whenReady().then(() => {
   // #endif
 
   openMainWindow()
+
+  // #if tray
+  setupTray()
+  // #endif
 
   deepLink.onUrl((url) => {
     // 按 URL 路由，比如 getWindow('main')?.webContents.send('navigate', url)

@@ -33,4 +33,5 @@ export const conditionalPaths = {
   router: ['renderer/router'],
   pinia: ['renderer/stores'],
   antd: [],
+  tray: ['resources', 'electron/modules/tray.ts'],
 }

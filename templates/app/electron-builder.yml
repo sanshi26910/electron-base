@@ -4,6 +4,9 @@ directories:
   output: release
 files:
   - out/**/*
+  # #if tray
+  - resources/**/*
+  # #endif
   - package.json
 asar: true
 protocols:
