@@ -17,6 +17,12 @@
       <button @click="activate">激活</button>
     </div>
     <!-- #endif -->
+    <!-- #if notify -->
+    <div class="notify">
+      <button @click="sendNotify">发送测试通知</button>
+      <p v-if="clickedId" class="notify-clicked">点击了通知：{{ clickedId }}</p>
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
@@ -29,6 +35,9 @@ import { checkUpdate, installUpdate, onUpdateStatus } from '../bridge'
 // #if license
 import type { LicenseStatus } from '@thirty-coder/electron-base-kit'
 import { activateLicense, getLicenseStatus, getMachineId } from '../bridge'
+// #endif
+// #if notify
+import { onNotifyClick, showNotify } from '../bridge'
 // #endif
 import { getVersion } from '../bridge'
 
@@ -133,6 +142,26 @@ onMounted(async () => {
   await refreshLicense()
 })
 // #endif
+
+// #if notify
+const clickedId = ref('')
+
+const sendNotify = async () => {
+  await showNotify({ id: 'test', title: '测试通知', body: '点击通知会唤起主窗口' })
+}
+
+let offNotify: (() => void) | undefined
+
+onMounted(() => {
+  offNotify = onNotifyClick(({ id }) => {
+    clickedId.value = id ?? ''
+  })
+})
+
+onBeforeUnmount(() => {
+  offNotify?.()
+})
+// #endif
 </script>
 
 <style scoped>
@@ -176,6 +205,18 @@ onMounted(async () => {
 
 .license input {
   margin-right: 8px;
+}
+/* #endif */
+
+/* #if notify */
+.notify {
+  margin-top: 24px;
+}
+
+.notify-clicked {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 13px;
 }
 /* #endif */
 </style>

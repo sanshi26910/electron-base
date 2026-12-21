@@ -1,11 +1,14 @@
 import { app } from 'electron'
 import { join } from 'node:path'
-import { bootstrap, createWindow, deepLink, getWindow, ipc, logger } from '@thirty-coder/electron-base-kit'
+import { bootstrap, createWindow, deepLink, focusWindow, getWindow, ipc, logger } from '@thirty-coder/electron-base-kit'
 // #if updater
 import { updater } from '@thirty-coder/electron-base-kit'
 // #endif
 // #if license
 import { license } from '@thirty-coder/electron-base-kit'
+// #endif
+// #if notify
+import { notify } from '@thirty-coder/electron-base-kit'
 // #endif
 // #if tray
 import { setupTray } from './modules/tray'
@@ -55,6 +58,17 @@ app.whenReady().then(() => {
   ipc.handle(CH.licenseStatus, () => license.status)
   ipc.handle(CH.licenseActivate, (payload: { token: string }) => license.activate(payload.token))
   ipc.handle(CH.licenseMachineId, () => license.machineId)
+  // #endif
+
+  // #if notify
+  // 通知点击后唤起主窗口，并把 id 推给渲染进程
+  ipc.handle(CH.notifyShow, (payload: { title: string; body?: string; id?: string }) =>
+    notify.show(payload),
+  )
+  notify.onClick(({ id }) => {
+    focusWindow('main')
+    ipc.send(CH.notifyClicked, { id })
+  })
   // #endif
 
   openMainWindow()

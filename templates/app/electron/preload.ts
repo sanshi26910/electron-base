@@ -55,6 +55,16 @@ const api: WindowApi = {
     machineId: () => invoke(CH.licenseMachineId),
   },
   // #endif
+  // #if notify
+  notify: {
+    show: (options) => invoke(CH.notifyShow, options),
+    onClick: (callback) => {
+      const listener = (_event: unknown, event: { id?: string }) => callback(event)
+      ipcRenderer.on(CH.notifyClicked, listener)
+      return () => ipcRenderer.removeListener(CH.notifyClicked, listener)
+    },
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)

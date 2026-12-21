@@ -36,6 +36,14 @@ export interface WindowApi {
     machineId(): Promise<string>
   }
   // #endif
+  // #if notify
+  notify: {
+    /** 弹系统通知，返回是否成功 */
+    show(options: { title: string; body?: string; id?: string }): Promise<boolean>
+    /** 点击通知回调，返回取消函数 */
+    onClick(callback: (event: { id?: string }) => void): () => void
+  }
+  // #endif
 }
 
 declare global {

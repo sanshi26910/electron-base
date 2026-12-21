@@ -20,6 +20,10 @@ export const CH = {
   licenseActivate: 'license:activate',
   licenseMachineId: 'license:machineId',
   // #endif
+  // #if notify
+  notifyShow: 'notify:show',
+  notifyClicked: 'notify:clicked',
+  // #endif
 } as const
 
 /** 每个通道的请求和响应类型，`void` 表示不带参数 */
@@ -34,5 +38,8 @@ export interface IpcMap {
   'license:status': { req: void; res: LicenseStatus }
   'license:activate': { req: { token: string }; res: LicenseInfo }
   'license:machineId': { req: void; res: string }
+  // #endif
+  // #if notify
+  'notify:show': { req: { title: string; body?: string; id?: string }; res: boolean }
   // #endif
 }

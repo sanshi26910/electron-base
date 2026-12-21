@@ -28,3 +28,14 @@ export const activateLicense = (token: string): Promise<LicenseInfo> =>
 
 export const getMachineId = (): Promise<string> => window.api.license.machineId()
 // #endif
+
+// #if notify
+export const showNotify = (options: {
+  title: string
+  body?: string
+  id?: string
+}): Promise<boolean> => window.api.notify.show(options)
+
+export const onNotifyClick = (callback: (event: { id?: string }) => void): (() => void) =>
+  window.api.notify.onClick(callback)
+// #endif
