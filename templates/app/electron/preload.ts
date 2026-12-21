@@ -3,6 +3,9 @@ import type { IpcResult } from '@thirty-coder/electron-base-kit'
 // #if updater
 import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if license
+import type { LicenseInfo, LicenseStatus } from '@thirty-coder/electron-base-kit'
+// #endif
 import { CH } from '../shared/ipc'
 import type { IpcMap } from '../shared/ipc'
 import type { WindowApi } from '../shared/types'
@@ -43,6 +46,13 @@ const api: WindowApi = {
       ipcRenderer.on(CH.updaterStatus, listener)
       return () => ipcRenderer.removeListener(CH.updaterStatus, listener)
     },
+  },
+  // #endif
+  // #if license
+  license: {
+    status: () => invoke(CH.licenseStatus),
+    activate: (token) => invoke(CH.licenseActivate, { token }),
+    machineId: () => invoke(CH.licenseMachineId),
   },
   // #endif
 }

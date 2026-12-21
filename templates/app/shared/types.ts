@@ -3,6 +3,9 @@
 // #if updater
 import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if license
+import type { LicenseInfo, LicenseStatus } from '@thirty-coder/electron-base-kit'
+// #endif
 import type { IpcMap } from './ipc'
 
 export interface WindowApi {
@@ -21,6 +24,16 @@ export interface WindowApi {
     install(): Promise<boolean>
     /** 订阅更新状态，返回取消函数 */
     onStatus(callback: (status: UpdaterStatus) => void): () => void
+  }
+  // #endif
+  // #if license
+  license: {
+    /** 当前授权状态 */
+    status(): Promise<LicenseStatus>
+    /** 激活授权码，失败时 reject，message 可直接展示 */
+    activate(token: string): Promise<LicenseInfo>
+    /** 本机机器码 */
+    machineId(): Promise<string>
   }
   // #endif
 }

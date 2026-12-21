@@ -9,19 +9,28 @@
       <button v-if="canInstall" @click="install">重启安装</button>
     </div>
     <!-- #endif -->
+    <!-- #if license -->
+    <div class="license">
+      <p class="license-status">{{ licenseText }}</p>
+      <p class="license-machine">机器码：{{ machineId }}</p>
+      <input v-model="licenseInput" placeholder="粘贴授权码" />
+      <button @click="activate">激活</button>
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, onBeforeUnmount } from 'vue'
 // #if updater
-import { computed, onBeforeUnmount } from 'vue'
 import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
-// #endif
-import { getVersion } from '../bridge'
-// #if updater
 import { checkUpdate, installUpdate, onUpdateStatus } from '../bridge'
 // #endif
+// #if license
+import type { LicenseStatus } from '@thirty-coder/electron-base-kit'
+import { activateLicense, getLicenseStatus, getMachineId } from '../bridge'
+// #endif
+import { getVersion } from '../bridge'
 
 const version = ref('读取中')
 
@@ -81,6 +90,49 @@ onBeforeUnmount(() => {
   offStatus?.()
 })
 // #endif
+
+// #if license
+const licenseStatus = ref<LicenseStatus>({ valid: false, reason: 'missing' })
+const machineId = ref('')
+const licenseInput = ref('')
+
+const licenseText = computed(() => {
+  const current = licenseStatus.value
+  if (current.valid) {
+    const expires = current.license.expiresAt
+      ? new Date(current.license.expiresAt * 1000).toLocaleDateString()
+      : '永久'
+    return `已授权：${current.license.licensee}（有效期至 ${expires}）`
+  }
+  const reasons: Record<typeof current.reason, string> = {
+    'not-configured': '未配置公钥',
+    missing: '未激活',
+    invalid: '授权码无效',
+    'machine-mismatch': '授权码绑定的不是这台机器',
+    expired: '授权已过期',
+  }
+  return `未授权：${reasons[current.reason]}`
+})
+
+const refreshLicense = async () => {
+  licenseStatus.value = await getLicenseStatus()
+}
+
+const activate = async () => {
+  try {
+    await activateLicense(licenseInput.value.trim())
+    licenseInput.value = ''
+  } catch (err) {
+    alert((err as Error).message)
+  }
+  await refreshLicense()
+}
+
+onMounted(async () => {
+  machineId.value = await getMachineId()
+  await refreshLicense()
+})
+// #endif
 </script>
 
 <style scoped>
@@ -106,6 +158,23 @@ onBeforeUnmount(() => {
 }
 
 .update button {
+  margin-right: 8px;
+}
+/* #endif */
+
+/* #if license */
+.license {
+  margin-top: 24px;
+}
+
+.license-status,
+.license-machine {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 13px;
+}
+
+.license input {
   margin-right: 8px;
 }
 /* #endif */

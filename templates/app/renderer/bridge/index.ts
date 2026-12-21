@@ -3,6 +3,9 @@
 // #if updater
 import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if license
+import type { LicenseInfo, LicenseStatus } from '@thirty-coder/electron-base-kit'
+// #endif
 
 export const getVersion = (): Promise<string> => window.api.app.getVersion()
 
@@ -15,4 +18,13 @@ export const installUpdate = (): Promise<boolean> => window.api.updater.install(
 
 export const onUpdateStatus = (callback: (status: UpdaterStatus) => void): (() => void) =>
   window.api.updater.onStatus(callback)
+// #endif
+
+// #if license
+export const getLicenseStatus = (): Promise<LicenseStatus> => window.api.license.status()
+
+export const activateLicense = (token: string): Promise<LicenseInfo> =>
+  window.api.license.activate(token)
+
+export const getMachineId = (): Promise<string> => window.api.license.machineId()
 // #endif

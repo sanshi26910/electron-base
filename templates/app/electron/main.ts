@@ -4,6 +4,9 @@ import { bootstrap, createWindow, deepLink, getWindow, ipc, logger } from '@thir
 // #if updater
 import { updater } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if license
+import { license } from '@thirty-coder/electron-base-kit'
+// #endif
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
 import { CH } from '../shared/ipc'
@@ -42,6 +45,13 @@ app.whenReady().then(() => {
     logger.info('更新状态', { state: status.state })
     ipc.send(CH.updaterStatus, status)
   })
+  // #endif
+
+  // #if license
+  // 授权校验：状态和机器码给界面，激活失败时 Error.message 直接可展示
+  ipc.handle(CH.licenseStatus, () => license.status)
+  ipc.handle(CH.licenseActivate, (payload: { token: string }) => license.activate(payload.token))
+  ipc.handle(CH.licenseMachineId, () => license.machineId)
   // #endif
 
   openMainWindow()

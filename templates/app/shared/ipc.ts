@@ -3,6 +3,9 @@
 // #if updater
 import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if license
+import type { LicenseInfo, LicenseStatus } from '@thirty-coder/electron-base-kit'
+// #endif
 
 export const CH = {
   appVersion: 'app:version',
@@ -11,6 +14,11 @@ export const CH = {
   updaterStatus: 'updater:status',
   updaterCheck: 'updater:check',
   updaterInstall: 'updater:install',
+  // #endif
+  // #if license
+  licenseStatus: 'license:status',
+  licenseActivate: 'license:activate',
+  licenseMachineId: 'license:machineId',
   // #endif
 } as const
 
@@ -21,5 +29,10 @@ export interface IpcMap {
   // #if updater
   'updater:check': { req: void; res: UpdaterStatus }
   'updater:install': { req: void; res: boolean }
+  // #endif
+  // #if license
+  'license:status': { req: void; res: LicenseStatus }
+  'license:activate': { req: { token: string }; res: LicenseInfo }
+  'license:machineId': { req: void; res: string }
   // #endif
 }
