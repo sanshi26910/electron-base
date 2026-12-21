@@ -94,6 +94,16 @@ my-app/
 | `pnpm build:mac` | 打 macOS 安装包（dmg） |
 | `pnpm typecheck` | 只做类型检查 |
 
+## 自动更新
+
+生成的 `app.config.json` 里 `update.url` 默认是空的，此时更新能力不启用，启动日志一条 warn，应用照常跑。要启用：
+
+1. 把 `app.config.json` 的 `update.url` 改成产物托管地址（Cloudflare R2 自定义域名）
+2. 取消 `electron-builder.yml` 里 `publish` 段的注释，url 和上面保持一致
+3. 打包后把 `latest.yml`、安装包、`.blockmap` 传到该地址
+
+细节见 `@thirty-coder/electron-base-kit` 的 `docs/updater.md`。
+
 ## 相关
 
 能力清单、`app.config.json` 字段、升级方式，见 `@thirty-coder/electron-base-kit` 的 README。

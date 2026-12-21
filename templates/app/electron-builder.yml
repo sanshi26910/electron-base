@@ -27,3 +27,10 @@ mac:
   # "-" 是 ad-hoc 签名，本地测试够用；正式分发换成开发者证书并把 hardenedRuntime 打开。
   identity: "-"
   hardenedRuntime: false
+# #if updater
+# 自动更新：在 app.config.json 的 update.url 填好地址后，取消下面三行注释再打包，
+# 否则不会生成 latest.yml，客户端检查更新拿不到版本信息。
+# publish:
+#   provider: generic
+#   url: https://dl.example.com/{{projectName}}
+# #endif

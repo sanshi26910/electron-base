@@ -1,5 +1,8 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { IpcResult } from '@thirty-coder/electron-base-kit'
+// #if updater
+import type { UpdaterStatus } from '@thirty-coder/electron-base-kit'
+// #endif
 import { CH } from '../shared/ipc'
 import type { IpcMap } from '../shared/ipc'
 import type { WindowApi } from '../shared/types'
@@ -31,6 +34,17 @@ const api: WindowApi = {
   log: {
     dir: () => invoke(CH.logDir),
   },
+  // #if updater
+  updater: {
+    check: () => invoke(CH.updaterCheck),
+    install: () => invoke(CH.updaterInstall),
+    onStatus: (callback) => {
+      const listener = (_event: unknown, status: UpdaterStatus) => callback(status)
+      ipcRenderer.on(CH.updaterStatus, listener)
+      return () => ipcRenderer.removeListener(CH.updaterStatus, listener)
+    },
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)

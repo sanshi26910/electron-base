@@ -1,6 +1,9 @@
 import { app } from 'electron'
 import { join } from 'node:path'
 import { bootstrap, createWindow, deepLink, getWindow, ipc, logger } from '@thirty-coder/electron-base-kit'
+// #if updater
+import { updater } from '@thirty-coder/electron-base-kit'
+// #endif
 import type { AppConfig } from '@thirty-coder/electron-base-kit'
 import config from '../app.config.json'
 import { CH } from '../shared/ipc'
@@ -30,6 +33,16 @@ app.whenReady().then(() => {
   // 通道名和类型在 shared/ipc.ts 里定义，preload 用同一份
   ipc.handle(CH.appVersion, () => app.getVersion())
   ipc.handle(CH.logDir, () => logger.dir)
+
+  // #if updater
+  // 更新状态推给渲染进程，界面在 renderer/views/Home.vue
+  ipc.handle(CH.updaterCheck, () => updater.check())
+  ipc.handle(CH.updaterInstall, () => updater.install())
+  updater.onStatus((status) => {
+    logger.info('更新状态', { state: status.state })
+    ipc.send(CH.updaterStatus, status)
+  })
+  // #endif
 
   openMainWindow()
 
