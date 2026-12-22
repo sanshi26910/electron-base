@@ -38,6 +38,22 @@
       <p v-if="dialogResult" class="dialog-result">{{ dialogResult }}</p>
     </div>
     <!-- #endif -->
+    <!-- #if clipboard -->
+    <div class="clipboard">
+      <div class="clipboard-row">
+        <input v-model="clipboardInput" placeholder="输入要复制的文本" />
+        <button @click="copyText">复制文本</button>
+        <button @click="pasteText">读取文本</button>
+      </div>
+      <p v-if="clipboardText" class="clipboard-text">剪贴板文本：{{ clipboardText }}</p>
+      <div class="clipboard-row">
+        <button @click="copyImage">复制图片</button>
+        <button @click="pasteImage">读取图片</button>
+      </div>
+      <p v-if="clipboardImageMessage" class="clipboard-message">{{ clipboardImageMessage }}</p>
+      <img v-if="clipboardImage" class="clipboard-image" :src="clipboardImage" alt="剪贴板图片" />
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
@@ -59,6 +75,14 @@ import { getShortcutStatus } from '../bridge'
 // #endif
 // #if dialog
 import { openFileDialog, saveFileDialog, selectDirectoryDialog } from '../bridge'
+// #endif
+// #if clipboard
+import {
+  readClipboardImage,
+  readClipboardText,
+  writeClipboardImage,
+  writeClipboardText,
+} from '../bridge'
 // #endif
 import { getVersion } from '../bridge'
 
@@ -206,6 +230,42 @@ const pickFile = async () => showDialogResult(await openFileDialog())
 const pickDirectory = async () => showDialogResult(await selectDirectoryDialog())
 const pickSave = async () => showDialogResult(await saveFileDialog())
 // #endif
+
+// #if clipboard
+const clipboardInput = ref('')
+const clipboardText = ref('')
+const clipboardImage = ref('')
+const clipboardImageMessage = ref('')
+
+const copyText = async () => {
+  await writeClipboardText(clipboardInput.value)
+}
+
+const pasteText = async () => {
+  clipboardText.value = await readClipboardText()
+}
+
+const copyImage = async () => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.fillStyle = '#4f8cff'
+  ctx.fillRect(0, 0, 64, 64)
+  ctx.fillStyle = '#fff'
+  ctx.font = 'bold 24px sans-serif'
+  ctx.fillText('Hi', 18, 40)
+  const ok = await writeClipboardImage(canvas.toDataURL('image/png'))
+  clipboardImageMessage.value = ok ? '图片已写入剪贴板' : '写入失败'
+}
+
+const pasteImage = async () => {
+  const dataUrl = await readClipboardImage()
+  clipboardImage.value = dataUrl
+  clipboardImageMessage.value = dataUrl ? '' : '剪贴板里没有图片'
+}
+// #endif
 </script>
 
 <style scoped>
@@ -290,6 +350,32 @@ const pickSave = async () => showDialogResult(await saveFileDialog())
   color: #666;
   font-size: 13px;
   word-break: break-all;
+}
+/* #endif */
+
+/* #if clipboard */
+.clipboard {
+  margin-top: 24px;
+}
+
+.clipboard-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.clipboard-text,
+.clipboard-message {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.clipboard-image {
+  display: block;
+  border: 1px solid #ddd;
 }
 /* #endif */
 </style>

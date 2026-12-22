@@ -60,6 +60,18 @@ export interface WindowApi {
     save(): Promise<string | null>
   }
   // #endif
+  // #if clipboard
+  clipboard: {
+    /** 写入文本，成功返回 true */
+    writeText(text: string): Promise<boolean>
+    /** 读取文本，空返回空字符串 */
+    readText(): Promise<string>
+    /** 写图片（PNG dataURL 或本地文件路径），成功返回 true */
+    writeImage(source: string): Promise<boolean>
+    /** 读图片，返回 PNG dataURL，没有图片返回空字符串 */
+    readImage(): Promise<string>
+  }
+  // #endif
 }
 
 declare global {

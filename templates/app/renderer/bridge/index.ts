@@ -53,3 +53,15 @@ export const selectDirectoryDialog = (): Promise<string | null> =>
 
 export const saveFileDialog = (): Promise<string | null> => window.api.dialog.save()
 // #endif
+
+// #if clipboard
+export const writeClipboardText = (text: string): Promise<boolean> =>
+  window.api.clipboard.writeText(text)
+
+export const readClipboardText = (): Promise<string> => window.api.clipboard.readText()
+
+export const writeClipboardImage = (dataUrl: string): Promise<boolean> =>
+  window.api.clipboard.writeImage(dataUrl)
+
+export const readClipboardImage = (): Promise<string> => window.api.clipboard.readImage()
+// #endif

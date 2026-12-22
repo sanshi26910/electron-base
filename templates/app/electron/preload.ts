@@ -77,6 +77,14 @@ const api: WindowApi = {
     save: () => invoke(CH.dialogSave),
   },
   // #endif
+  // #if clipboard
+  clipboard: {
+    writeText: (text) => invoke(CH.clipboardWriteText, { text }),
+    readText: () => invoke(CH.clipboardReadText),
+    writeImage: (dataUrl) => invoke(CH.clipboardWriteImage, { dataUrl }),
+    readImage: () => invoke(CH.clipboardReadImage),
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)

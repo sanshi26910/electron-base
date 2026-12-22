@@ -16,6 +16,9 @@ import { shortcut } from '@thirty-coder/electron-base-kit'
 // #if dialog
 import { dialog } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if clipboard
+import { clipboard } from '@thirty-coder/electron-base-kit'
+// #endif
 // #if tray
 import { setupTray } from './modules/tray'
 // #endif
@@ -94,6 +97,16 @@ app.whenReady().then(() => {
   ipc.handle(CH.dialogOpenFile, () => dialog.openFile())
   ipc.handle(CH.dialogSelectDirectory, () => dialog.selectDirectory())
   ipc.handle(CH.dialogSave, () => dialog.save())
+  // #endif
+
+  // #if clipboard
+  // 剪贴板：文本和图片统一走字符串，图片是 PNG dataURL
+  ipc.handle(CH.clipboardWriteText, (payload: { text: string }) => clipboard.writeText(payload.text))
+  ipc.handle(CH.clipboardReadText, () => clipboard.readText())
+  ipc.handle(CH.clipboardWriteImage, (payload: { dataUrl: string }) =>
+    clipboard.writeImage(payload.dataUrl),
+  )
+  ipc.handle(CH.clipboardReadImage, () => clipboard.readImage())
   // #endif
 
   openMainWindow()

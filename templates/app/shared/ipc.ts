@@ -32,6 +32,12 @@ export const CH = {
   dialogSelectDirectory: 'dialog:selectDirectory',
   dialogSave: 'dialog:save',
   // #endif
+  // #if clipboard
+  clipboardWriteText: 'clipboard:writeText',
+  clipboardReadText: 'clipboard:readText',
+  clipboardWriteImage: 'clipboard:writeImage',
+  clipboardReadImage: 'clipboard:readImage',
+  // #endif
 } as const
 
 /** 每个通道的请求和响应类型，`void` 表示不带参数 */
@@ -57,5 +63,11 @@ export interface IpcMap {
   'dialog:openFile': { req: void; res: string | null }
   'dialog:selectDirectory': { req: void; res: string | null }
   'dialog:save': { req: void; res: string | null }
+  // #endif
+  // #if clipboard
+  'clipboard:writeText': { req: { text: string }; res: boolean }
+  'clipboard:readText': { req: void; res: string }
+  'clipboard:writeImage': { req: { dataUrl: string }; res: boolean }
+  'clipboard:readImage': { req: void; res: string }
   // #endif
 }
