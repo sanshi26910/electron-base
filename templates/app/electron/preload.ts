@@ -85,6 +85,12 @@ const api: WindowApi = {
     readImage: () => invoke(CH.clipboardReadImage),
   },
   // #endif
+  // #if autolaunch
+  autolaunch: {
+    status: () => invoke(CH.autolaunchStatus),
+    set: (enabled) => invoke(CH.autolaunchSet, { enabled }),
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)

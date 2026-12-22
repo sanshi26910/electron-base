@@ -19,6 +19,9 @@ import { dialog } from '@thirty-coder/electron-base-kit'
 // #if clipboard
 import { clipboard } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if autolaunch
+import { autolaunch } from '@thirty-coder/electron-base-kit'
+// #endif
 // #if tray
 import { setupTray } from './modules/tray'
 // #endif
@@ -107,6 +110,12 @@ app.whenReady().then(() => {
     clipboard.writeImage(payload.dataUrl),
   )
   ipc.handle(CH.clipboardReadImage, () => clipboard.readImage())
+  // #endif
+
+  // #if autolaunch
+  // 开机自启：开发模式下不写入，打包后生效
+  ipc.handle(CH.autolaunchStatus, () => autolaunch.isEnabled())
+  ipc.handle(CH.autolaunchSet, (payload: { enabled: boolean }) => autolaunch.set(payload.enabled))
   // #endif
 
   openMainWindow()

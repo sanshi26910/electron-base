@@ -38,6 +38,10 @@ export const CH = {
   clipboardWriteImage: 'clipboard:writeImage',
   clipboardReadImage: 'clipboard:readImage',
   // #endif
+  // #if autolaunch
+  autolaunchStatus: 'autolaunch:status',
+  autolaunchSet: 'autolaunch:set',
+  // #endif
 } as const
 
 /** 每个通道的请求和响应类型，`void` 表示不带参数 */
@@ -69,5 +73,9 @@ export interface IpcMap {
   'clipboard:readText': { req: void; res: string }
   'clipboard:writeImage': { req: { dataUrl: string }; res: boolean }
   'clipboard:readImage': { req: void; res: string }
+  // #endif
+  // #if autolaunch
+  'autolaunch:status': { req: void; res: boolean }
+  'autolaunch:set': { req: { enabled: boolean }; res: boolean }
   // #endif
 }

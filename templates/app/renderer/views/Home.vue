@@ -54,6 +54,13 @@
       <img v-if="clipboardImage" class="clipboard-image" :src="clipboardImage" alt="剪贴板图片" />
     </div>
     <!-- #endif -->
+    <!-- #if autolaunch -->
+    <div class="autolaunch">
+      <p class="autolaunch-status">开机自启：{{ autolaunchEnabled ? '已开启' : '未开启' }}</p>
+      <button @click="toggleAutolaunch">{{ autolaunchEnabled ? '关闭' : '开启' }}</button>
+      <p v-if="autolaunchMessage" class="autolaunch-message">{{ autolaunchMessage }}</p>
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
@@ -83,6 +90,9 @@ import {
   writeClipboardImage,
   writeClipboardText,
 } from '../bridge'
+// #endif
+// #if autolaunch
+import { getAutolaunchStatus, setAutolaunch } from '../bridge'
 // #endif
 import { getVersion } from '../bridge'
 
@@ -266,6 +276,23 @@ const pasteImage = async () => {
   clipboardImageMessage.value = dataUrl ? '' : '剪贴板里没有图片'
 }
 // #endif
+
+// #if autolaunch
+const autolaunchEnabled = ref(false)
+const autolaunchMessage = ref('')
+
+const refreshAutolaunch = async () => {
+  autolaunchEnabled.value = await getAutolaunchStatus()
+}
+
+const toggleAutolaunch = async () => {
+  const ok = await setAutolaunch(!autolaunchEnabled.value)
+  autolaunchMessage.value = ok ? '' : '操作未生效，开发模式下需打包后验证'
+  await refreshAutolaunch()
+}
+
+onMounted(refreshAutolaunch)
+// #endif
 </script>
 
 <style scoped>
@@ -376,6 +403,19 @@ const pasteImage = async () => {
 .clipboard-image {
   display: block;
   border: 1px solid #ddd;
+}
+/* #endif */
+
+/* #if autolaunch */
+.autolaunch {
+  margin-top: 24px;
+}
+
+.autolaunch-status,
+.autolaunch-message {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 13px;
 }
 /* #endif */
 </style>

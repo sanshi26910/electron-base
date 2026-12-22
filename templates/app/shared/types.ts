@@ -72,6 +72,14 @@ export interface WindowApi {
     readImage(): Promise<string>
   }
   // #endif
+  // #if autolaunch
+  autolaunch: {
+    /** 当前是否已设为开机自启 */
+    status(): Promise<boolean>
+    /** 开启或关闭，成功返回 true */
+    set(enabled: boolean): Promise<boolean>
+  }
+  // #endif
 }
 
 declare global {

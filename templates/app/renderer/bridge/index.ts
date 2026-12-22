@@ -65,3 +65,10 @@ export const writeClipboardImage = (dataUrl: string): Promise<boolean> =>
 
 export const readClipboardImage = (): Promise<string> => window.api.clipboard.readImage()
 // #endif
+
+// #if autolaunch
+export const getAutolaunchStatus = (): Promise<boolean> => window.api.autolaunch.status()
+
+export const setAutolaunch = (enabled: boolean): Promise<boolean> =>
+  window.api.autolaunch.set(enabled)
+// #endif
