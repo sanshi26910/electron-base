@@ -42,6 +42,16 @@ pnpm demo --frontend router,pinia  # 指定前端配套
 
 它装的是 npm 上的 kit，不是本地源码。改 kit 的代码用 kit 仓库的 `pnpm test` 验证逻辑，真实行为等 kit 发版后再 `pnpm demo`。
 
+## 能力验收 demo
+
+每项能力一个独立 demo，用于手动验收：
+
+```bash
+pnpm demos
+```
+
+生成在 `.demos/demo-<能力>/`，已 gitignore。每个 demo 只启用对应能力，`node_modules` 从 `.demo/node_modules` 克隆，所以要先有 `.demo` 的依赖。里面的 kit 是本地构建（未发版），不要在 demo 里重新 install。验收步骤见 kit 的 `docs/verification.md`。
+
 ## kit 加了新能力，模板要跟着改
 
 kit 每加一项能力，模板必须同步三处，否则新项目开箱就是半残：
