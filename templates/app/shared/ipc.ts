@@ -27,6 +27,11 @@ export const CH = {
   // #if shortcut
   shortcutStatus: 'shortcut:status',
   // #endif
+  // #if dialog
+  dialogOpenFile: 'dialog:openFile',
+  dialogSelectDirectory: 'dialog:selectDirectory',
+  dialogSave: 'dialog:save',
+  // #endif
 } as const
 
 /** 每个通道的请求和响应类型，`void` 表示不带参数 */
@@ -47,5 +52,10 @@ export interface IpcMap {
   // #endif
   // #if shortcut
   'shortcut:status': { req: void; res: { accelerator: string; registered: boolean } }
+  // #endif
+  // #if dialog
+  'dialog:openFile': { req: void; res: string | null }
+  'dialog:selectDirectory': { req: void; res: string | null }
+  'dialog:save': { req: void; res: string | null }
   // #endif
 }

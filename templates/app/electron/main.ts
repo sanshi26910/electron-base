@@ -13,6 +13,9 @@ import { notify } from '@thirty-coder/electron-base-kit'
 // #if shortcut
 import { shortcut } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if dialog
+import { dialog } from '@thirty-coder/electron-base-kit'
+// #endif
 // #if tray
 import { setupTray } from './modules/tray'
 // #endif
@@ -84,6 +87,13 @@ app.whenReady().then(() => {
     accelerator: shortcutAccelerator,
     registered: shortcut.isRegistered(shortcutAccelerator),
   }))
+  // #endif
+
+  // #if dialog
+  // 文件对话框：返回选中的绝对路径，取消返回 null，读写文件由业务处理
+  ipc.handle(CH.dialogOpenFile, () => dialog.openFile())
+  ipc.handle(CH.dialogSelectDirectory, () => dialog.selectDirectory())
+  ipc.handle(CH.dialogSave, () => dialog.save())
   // #endif
 
   openMainWindow()

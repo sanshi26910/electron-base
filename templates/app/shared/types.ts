@@ -50,6 +50,16 @@ export interface WindowApi {
     status(): Promise<{ accelerator: string; registered: boolean }>
   }
   // #endif
+  // #if dialog
+  dialog: {
+    /** 选一个已有文件，取消返回 null */
+    openFile(): Promise<string | null>
+    /** 选一个目录，取消返回 null */
+    selectDirectory(): Promise<string | null>
+    /** 选保存路径，取消返回 null */
+    save(): Promise<string | null>
+  }
+  // #endif
 }
 
 declare global {

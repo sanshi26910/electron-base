@@ -30,6 +30,14 @@
       </p>
     </div>
     <!-- #endif -->
+    <!-- #if dialog -->
+    <div class="dialog">
+      <button @click="pickFile">打开文件</button>
+      <button @click="pickDirectory">选择目录</button>
+      <button @click="pickSave">保存文件</button>
+      <p v-if="dialogResult" class="dialog-result">{{ dialogResult }}</p>
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
@@ -48,6 +56,9 @@ import { onNotifyClick, showNotify } from '../bridge'
 // #endif
 // #if shortcut
 import { getShortcutStatus } from '../bridge'
+// #endif
+// #if dialog
+import { openFileDialog, saveFileDialog, selectDirectoryDialog } from '../bridge'
 // #endif
 import { getVersion } from '../bridge'
 
@@ -183,6 +194,18 @@ onMounted(async () => {
   shortcutStatus.value = await getShortcutStatus()
 })
 // #endif
+
+// #if dialog
+const dialogResult = ref('')
+
+const showDialogResult = (path: string | null) => {
+  dialogResult.value = path ? `选中：${path}` : '已取消'
+}
+
+const pickFile = async () => showDialogResult(await openFileDialog())
+const pickDirectory = async () => showDialogResult(await selectDirectoryDialog())
+const pickSave = async () => showDialogResult(await saveFileDialog())
+// #endif
 </script>
 
 <style scoped>
@@ -250,6 +273,23 @@ onMounted(async () => {
   margin: 0;
   color: #666;
   font-size: 13px;
+}
+/* #endif */
+
+/* #if dialog */
+.dialog {
+  margin-top: 24px;
+}
+
+.dialog button {
+  margin-right: 8px;
+}
+
+.dialog-result {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 13px;
+  word-break: break-all;
 }
 /* #endif */
 </style>

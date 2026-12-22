@@ -44,3 +44,12 @@ export const onNotifyClick = (callback: (event: { id?: string }) => void): (() =
 export const getShortcutStatus = (): Promise<{ accelerator: string; registered: boolean }> =>
   window.api.shortcut.status()
 // #endif
+
+// #if dialog
+export const openFileDialog = (): Promise<string | null> => window.api.dialog.openFile()
+
+export const selectDirectoryDialog = (): Promise<string | null> =>
+  window.api.dialog.selectDirectory()
+
+export const saveFileDialog = (): Promise<string | null> => window.api.dialog.save()
+// #endif

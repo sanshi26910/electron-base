@@ -70,6 +70,13 @@ const api: WindowApi = {
     status: () => invoke(CH.shortcutStatus),
   },
   // #endif
+  // #if dialog
+  dialog: {
+    openFile: () => invoke(CH.dialogOpenFile),
+    selectDirectory: () => invoke(CH.dialogSelectDirectory),
+    save: () => invoke(CH.dialogSave),
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)
