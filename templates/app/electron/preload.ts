@@ -65,6 +65,11 @@ const api: WindowApi = {
     },
   },
   // #endif
+  // #if shortcut
+  shortcut: {
+    status: () => invoke(CH.shortcutStatus),
+  },
+  // #endif
 }
 
 contextBridge.exposeInMainWorld('api', api)

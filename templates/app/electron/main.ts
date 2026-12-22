@@ -10,6 +10,9 @@ import { license } from '@thirty-coder/electron-base-kit'
 // #if notify
 import { notify } from '@thirty-coder/electron-base-kit'
 // #endif
+// #if shortcut
+import { shortcut } from '@thirty-coder/electron-base-kit'
+// #endif
 // #if tray
 import { setupTray } from './modules/tray'
 // #endif
@@ -69,6 +72,18 @@ app.whenReady().then(() => {
     focusWindow('main')
     ipc.send(CH.notifyClicked, { id })
   })
+  // #endif
+
+  // #if shortcut
+  // 全局快捷键唤起主窗口；被占用时 register 返回 false 并记 warn，不影响启动
+  const shortcutAccelerator = 'CommandOrControl+Alt+Space'
+  shortcut.register(shortcutAccelerator, () => {
+    focusWindow('main')
+  })
+  ipc.handle(CH.shortcutStatus, () => ({
+    accelerator: shortcutAccelerator,
+    registered: shortcut.isRegistered(shortcutAccelerator),
+  }))
   // #endif
 
   openMainWindow()

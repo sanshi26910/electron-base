@@ -24,6 +24,9 @@ export const CH = {
   notifyShow: 'notify:show',
   notifyClicked: 'notify:clicked',
   // #endif
+  // #if shortcut
+  shortcutStatus: 'shortcut:status',
+  // #endif
 } as const
 
 /** 每个通道的请求和响应类型，`void` 表示不带参数 */
@@ -41,5 +44,8 @@ export interface IpcMap {
   // #endif
   // #if notify
   'notify:show': { req: { title: string; body?: string; id?: string }; res: boolean }
+  // #endif
+  // #if shortcut
+  'shortcut:status': { req: void; res: { accelerator: string; registered: boolean } }
   // #endif
 }

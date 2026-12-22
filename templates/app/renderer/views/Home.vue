@@ -23,6 +23,13 @@
       <p v-if="clickedId" class="notify-clicked">点击了通知：{{ clickedId }}</p>
     </div>
     <!-- #endif -->
+    <!-- #if shortcut -->
+    <div class="shortcut">
+      <p class="shortcut-status">
+        全局快捷键 {{ shortcutStatus.accelerator }}：{{ shortcutStatus.registered ? '已注册' : '未注册' }}
+      </p>
+    </div>
+    <!-- #endif -->
   </section>
 </template>
 
@@ -38,6 +45,9 @@ import { activateLicense, getLicenseStatus, getMachineId } from '../bridge'
 // #endif
 // #if notify
 import { onNotifyClick, showNotify } from '../bridge'
+// #endif
+// #if shortcut
+import { getShortcutStatus } from '../bridge'
 // #endif
 import { getVersion } from '../bridge'
 
@@ -162,6 +172,17 @@ onBeforeUnmount(() => {
   offNotify?.()
 })
 // #endif
+
+// #if shortcut
+const shortcutStatus = ref<{ accelerator: string; registered: boolean }>({
+  accelerator: '',
+  registered: false,
+})
+
+onMounted(async () => {
+  shortcutStatus.value = await getShortcutStatus()
+})
+// #endif
 </script>
 
 <style scoped>
@@ -215,6 +236,18 @@ onBeforeUnmount(() => {
 
 .notify-clicked {
   margin: 8px 0 0;
+  color: #666;
+  font-size: 13px;
+}
+/* #endif */
+
+/* #if shortcut */
+.shortcut {
+  margin-top: 24px;
+}
+
+.shortcut-status {
+  margin: 0;
   color: #666;
   font-size: 13px;
 }

@@ -44,6 +44,12 @@ export interface WindowApi {
     onClick(callback: (event: { id?: string }) => void): () => void
   }
   // #endif
+  // #if shortcut
+  shortcut: {
+    /** 当前全局快捷键的注册状态 */
+    status(): Promise<{ accelerator: string; registered: boolean }>
+  }
+  // #endif
 }
 
 declare global {

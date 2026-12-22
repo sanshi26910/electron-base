@@ -39,3 +39,8 @@ export const showNotify = (options: {
 export const onNotifyClick = (callback: (event: { id?: string }) => void): (() => void) =>
   window.api.notify.onClick(callback)
 // #endif
+
+// #if shortcut
+export const getShortcutStatus = (): Promise<{ accelerator: string; registered: boolean }> =>
+  window.api.shortcut.status()
+// #endif
